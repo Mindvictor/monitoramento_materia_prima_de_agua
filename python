@@ -65,7 +65,7 @@ while True:
 
     id_materia, nome_materia = resultado
 
-    # Atualiza o estoque na tabela MATERIA_PRIMA
+ 
     if tipo == "ENTRADA":
         cursor.execute("""
             UPDATE MATERIA_PRIMA
