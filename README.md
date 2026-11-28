@@ -1,42 +1,34 @@
-# monitoramento_materia_prima_de_agua
+# Monitoramento de Matéria-Prima — Fábrica de Garrafas de Água
 
-ESTRUTURA DO BANCO DE DADOS MYSQL 
+Sistema simples e funcional para acompanhamento de estoque de matéria-prima de uma fábrica de garrafas de água, integrando modelagem relacional no **brModelo**, banco de dados **MySQL** e execução interativa via **Python** no terminal.
 
-/*CREATE DATABASE fabrica_agua;*/
-USE fabrica_agua;
+## Sobre o Projeto
 
-/*CREATE TABLE MATERIA_PRIMA (
-    id_materia_prima INT AUTO_INCREMENT PRIMARY KEY,
-    codigo VARCHAR(50) NOT NULL,
-    nome VARCHAR(100) NOT NULL,
-    categoria VARCHAR(50) NOT NULL,
-    unidade VARCHAR(20) NOT NULL,
-    estoque_atual DECIMAL(12,2) NOT NULL,
-    estoque_minimo DECIMAL(12,2) NOT NULL,
-    atualizado_em DATETIME DEFAULT CURRENT_TIMESTAMP
-);
+O objetivo do sistema é permitir a consulta rápida do saldo atual dos insumos (como preformas PET, tampas, rótulos e água tratada), identificar itens próximos ou abaixo do estoque mínimo e registrar entradas ou saídas vinculadas ao registro (`RE`) do colaborador.
 
-CREATE TABLE MOVIMENTACAO (
-    id_movimentacao INT AUTO_INCREMENT PRIMARY KEY,
-    quantidade DECIMAL(12,2) NOT NULL,
-    observacao VARCHAR(100),
-    data_hora DATETIME DEFAULT CURRENT_TIMESTAMP,
-    tipo VARCHAR(20) NOT NULL,
-    FK_MATERIA_PRIMA_id_materia_prima INT NOT NULL,
-    FOREIGN KEY (FK_MATERIA_PRIMA_id_materia_prima)
-        REFERENCES MATERIA_PRIMA(id_materia_prima)
-);*/
+## Modelagem do Banco de Dados
 
-/*INSERT INTO MATERIA_PRIMA (codigo, nome, categoria, unidade, estoque_atual, estoque_minimo) VALUES
-('PET-500', 'Preforma PET 500ml', 'Preforma', 'un', 45000, 15000),
-('TMP-28', 'Tampa Rosca 28mm', 'Tampa', 'un', 12000, 15000),
-('ROT-500', 'Rótulo 500ml', 'Rótulo', 'bobina', 8, 5),
-('AG-TRAT', 'Água Tratada', 'Insumo', 'L', 25000, 10000);*/
+O banco foi estruturado a partir de um modelo conceitual e lógico no **brModelo** com duas tabelas principais:
 
-/*SELECT codigo, nome, estoque_atual, estoque_minimo, unidade
-FROM MATERIA_PRIMA;*/
+- **`MATERIA_PRIMA`**: armazena código, nome, categoria, unidade de medida, saldo atual (`estoque_atual`), ponto de reposição (`estoque_minimo`) e data/hora da última atualização.
+- **`MOVIMENTACAO`**: registra cada entrada ou saída (`tipo`), quantidade, observação, data/hora, registro do colaborador e chave estrangeira (`FK`) referenciando `MATERIA_PRIMA`.
 
+## Tecnologias Utilizadas
 
+- **MySQL** (`mysql-connector-python`)
+- **Python**
+- **brModelo** (DER conceitual e modelo lógico)
 
-ALTER TABLE MOVIMENTACAO
-ADD COLUMN registro_colaborador VARCHAR(50) NOT NULL AFTER tipo;
+## Funcionalidades Atuais
+
+- Consulta do estoque atual no terminal com destaque para itens com estoque baixo.
+- Registro de movimentações de `ENTRADA` e `SAIDA` atualizando o saldo no MySQL.
+- Identificação do registro do colaborador em cada movimentação para rastreabilidade.
+- Loop contínuo no terminal para realizar novas consultas ou movimentações sem reiniciar manualmente o script.
+
+## Como Executar
+
+1. Crie o banco e as tabelas no MySQL (`fabrica_agua`) e adicione a coluna de registro do colaborador em `MOVIMENTACAO`.
+2. Instale o conector MySQL para Python:
+   ```bash
+   pip install mysql-connector-python
